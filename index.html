@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Will you be my Valentine?</title>
+
+  <style>
+
+    :root {
+
+      --bg1: #fce4ec;
+
+      --bg2: #f8bbd9;
+
+      --card: #ffffff;
+
+      --yes: #e91e63;
+
+      --yesHover: #c2185b;
+
+      --no: #9e9e9e;
+
+      --noHover: #757575;
+
+      --text: #333;
+
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      margin: 0;
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+
+      font-family: 'Arial', sans-serif;
+
+      color: var(--text);
+
+      padding: 20px;
+
+      overflow-x: hidden;
+
+      transition: background 0.5s ease;
+
+    }
+
+    body.crashed {
+
+      background: black !important;
+
+      color: white;
+
+      justify-content: center;
+
+      align-items: center;
+
+    }
+
+    .crash-message {
+
+      display: none;
+
+      text-align: center;
+
+      font-size: 2rem;
+
+      animation: shake 0.5s ease;
+
+      position: relative;
+
+    }
+
+    .crash-message h1 {
+
+      position: relative;
+
+      z-index: 1;
+
+    }
+
+    @keyframes shake {
+
+      0% { transform: translateX(0); }
+
+      10% { transform: translateX(-10px); }
+
+      20% { transform: translateX(10px); }
+
+      30% { transform: translateX(-10px); }
+
+      40% { transform: translateX(10px); }
+
+      50% { transform: translateX(-10px); }
+
+      60% { transform: translateX(10px); }
+
+      70% { transform: translateX(-10px); }
+
+      80% { transform: translateX(10px); }
+
+      90% { transform: translateX(-10px); }
+
+      100% { transform: translateX(0); }
+
+    }
+
+    .crying-emojis {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      pointer-events: none;
+
+      z-index: 10000;
+
+    }
+
+    .crying-emoji {
+
+      position: absolute;
+
+      font-size: 2rem;
+
+      animation: emoji-explode 1s ease-out forwards;
+
+      opacity: 0;
+
+    }
+
+    @keyframes emoji-explode {
+
+      0% { opacity: 1; transform: scale(0); }
+
+      50% { opacity: 1; transform: scale(2); }
+
+      100% { opacity: 0; transform: scale(0); }
+
+    }
+
+    .card {
+
+      max-width: 500px;
+
+      width: 100%;
+
+      padding: 30px;
+
+      background: var(--card);
+
+      border-radius: 20px;
+
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+      text-align: center;
+
+      animation: fadeIn 0.5s ease;
+
+      position: relative;
+
+    }
+
+    .art {
+
+      width: 200px;
+
+      height: auto;
+
+      margin: 0 auto 20px;
+
+      display: block;
+
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+
+    }
+
+    h1 {
+
+      font-size: 2rem;
+
+      margin: 0 0 20px;
+
+      color: var(--yes);
+
+    }
+
+    .button-container {
+
+      display: flex;
+
+      justify-content: center;
+
+      gap: 20px;
+
+      margin: 20px 0;
+
+      flex-wrap: wrap;
+
+      position: relative;
+
+    }
+
+    button {
+
+      padding: 15px 30px;
+
+      font-size: 1.1rem;
+
+      font-weight: bold;
+
+      border-radius: 50px;
+
+      border: none;
+
+      cursor: pointer;
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+      transition: all 0.3s ease;
+
+      min-height: 50px;
+
+      min-width: 120px;
+
+      position: relative;
+
+    }
+
+    #yesBtn {
+
+      background: var(--yes);
+
+      color: #fff;
+
+    }
+
+    #yesBtn:hover, #yesBtn:focus {
+
+      background: var(--yesHover);
+
+      transform: scale(1.05);
+
+    }
+
+    #noBtn {
+
+      background: var(--no);
+
+      color: #fff;
+
+      transition: background 0.3s ease, transform 0.3s ease;
+
+    }
+
+    #noBtn:hover, #noBtn:focus {
+
+      transform: scale(1.05) rotate(5deg);
+
+    }
+
+    .fire {
+
+      position: absolute;
+
+      top: -10px;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      width: 40px;
+
+      height: 40px;
+
+      background: radial-gradient(circle, #ff4500, #ff6347, transparent);
+
+      border-radius: 50%;
+
+      animation: flicker 0.5s infinite alternate;
+
+      display: none;
+
+    }
+
+    @keyframes flicker {
+
+      from { transform: translateX(-50%) scale(1); opacity: 0.8; }
+
+      to { transform: translateX(-50%) scale(1.2); opacity: 1; }
+
+    }
+
+    .burst {
+
+      position: absolute;
+
+      top: 50%;
+
+      left: 50%;
+
+      transform: translate(-50%, -50%);
+
+      width: 100px;
+
+      height: 100px;
+
+      background: radial-gradient(circle, #ff0000, #ff4500, transparent);
+
+      border-radius: 50%;
+
+      animation: burst 0.5s ease-out;
+
+      display: none;
+
+    }
+
+    @keyframes burst {
+
+      from { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+
+      to { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+
+    }
+
+    .hearts {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      pointer-events: none;
+
+      z-index: 10000;
+
+    }
+
+    .heart {
+
+      position: absolute;
+
+      font-size: 2rem;
+
+      color: #e91e63;
+
+      animation: float 3s ease-out forwards;
+
+      opacity: 0;
+
+    }
+
+    @keyframes float {
+
+      0% { opacity: 1; transform: translateY(100vh) rotate(0deg); }
+
+      100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+
+    }
+
+    .firecrackers {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 100%;
+
+      pointer-events: none;
+
+      z-index: 9999;
+
+    }
+
+    .firecracker {
+
+      position: absolute;
+
+      width: 10px;
+
+      height: 10px;
+
+      background: #ff4500;
+
+      border-radius: 50%;
+
+      animation: explode 1s ease-out forwards;
+
+      opacity: 0;
+
+    }
+
+    @keyframes explode {
+
+      0% { opacity: 1; transform: scale(0); }
+
+      50% { opacity: 1; transform: scale(2); }
+
+      100% { opacity: 0; transform: scale(0); }
+
+    }
+
+    .hopping-message {
+
+      animation: hop 1s ease-in-out infinite;
+
+    }
+
+    @keyframes hop {
+
+      0%, 100% { transform: translateY(0); }
+
+      50% { transform: translateY(-10px); }
+
+    }
+
+    .hint {
+
+      margin-top: 15px;
+
+      font-size: 0.9rem;
+
+      color: #666;
+
+    }
+
+    .result {
+
+      display: none;
+
+      margin-top: 20px;
+
+      animation: pop 0.5s ease;
+
+    }
+
+    .result h2 {
+
+      font-size: 1.8rem;
+
+      margin: 10px 0;
+
+      color: var(--yes);
+
+    }
+
+    @keyframes fadeIn {
+
+      from { opacity: 0; transform: translateY(20px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    @keyframes pop {
+
+      from { transform: scale(0.9); opacity: 0; }
+
+      to { transform: scale(1); opacity: 1; }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .button-container {
+
+        flex-direction: column;
+
+        align-items: center;
+
+      }
+
+      h1 { font-size: 1.5rem; }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="hearts" id="heartsContainer"></div>
+
+  <div class="firecrackers" id="firecrackersContainer"></div>
+
+  <div class="crying-emojis" id="cryingEmojis"></div>
+
+  <main class="card" role="main" id="mainCard">
+
+    <!-- CUTER ANIMAL WITH HEART -->
+
+    <svg class="art" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-label="Cute animal holding a heart">
+
+      <defs>
+
+        <linearGradient id="fur" x1="0" x2="1">
+
+          <stop offset="0" stop-color="#ffb3ba"/>
+
+          <stop offset="1" stop-color="#ff869a"/>
+
+        </linearGradient>
+
+        <linearGradient id="heart" x1="0" x2="1">
+
+          <stop offset="0" stop-color="#ff6b9d"/>
+
+          <stop offset="1" stop-color="#c44569"/>
+
+        </linearGradient>
+
+      </defs>
+
+      <!-- Body -->
+
+      <ellipse cx="100" cy="100" rx="50" ry="40" fill="url(#fur)"/>
+
+      <!-- Head -->
+
+      <circle cx="100" cy="60" r="30" fill="url(#fur)"/>
+
+      <!-- Ears -->
+
+      <circle cx="85" cy="45" r="8" fill="url(#fur)"/>
+
+      <circle cx="115" cy="45" r="8" fill="url(#fur)"/>
+
+      <!-- Eyes -->
+
+      <circle cx="92" cy="55" r="4" fill="#333"/>
+
+      <circle cx="108" cy="55" r="4" fill="#333"/>
+
+      <!-- Nose -->
+
+      <ellipse cx="100" cy="65" rx="3" ry="2" fill="#ff6b9d"/>
+
+      <!-- Mouth -->
+
+      <path d="M95 70 Q100 75 105 70" stroke="#333" stroke-width="2" fill="none"/>
+
+      <!-- Heart -->
+
+      <path d="M150 40 C150 25 165 20 175 30 C185 20 200 25 200 40 C200 55 175 65 175 75 C175 65 150 55 150 40 Z" fill="url(#heart)"/>
+
+      <!-- Arms holding heart -->
+
+      <line x1="120" y1="80" x2="150" y2="50" stroke="url(#fur)" stroke-width="8" stroke-linecap="round"/>
+
+      <line x1="80" y1="80" x2="150" y2="50" stroke="url(#fur)" stroke-width="8" stroke-linecap="round"/>
+
+    </svg>
+
+    <h1>Will you be my Valentine? 💝</h1>
+
+    <div class="button-container">
+
+      <button id="yesBtn" aria-label="Say yes to being my Valentine">Yes</button>
+
+      <button id="noBtn" aria-label="Say no, but try again">
+
+        No
+
+        <div class="fire" id="fire"></div>
+
+        <div class="burst" id="burst"></div>
+
+      </button>
+
+    </div>
+
+    <div class="hint" id="hint">Choose wisely! 😊</div>
+
+    <section class="result" id="result" aria-live="polite">
+
+      <h2 id="resultMessage" class="hopping-message">I'm also excited, let's create some memories together ❤️</h2>
+
+    </section>
+
+  </main>
+
+  <div class="crash-message" id="crashMessage">
+
+    <h1>You're cute when you're stubborn! 😘</h1>
+
+  </div>
+
+  <script>
+
+    const yesBtn = document.getElementById("yesBtn");
+
+    const noBtn = document.getElementById("noBtn");
+
+    const result = document.getElementById("result");
+
+    const hint = document.getElementById("hint");
+
+    const resultMessage = document.getElementById("resultMessage");
+
+    const buttonContainer = document.querySelector(".button-container");
+
+    const heartsContainer = document.getElementById("heartsContainer");
+
+    const firecrackersContainer = document.getElementById("firecrackersContainer");
+
+    const cryingEmojis = document.getElementById("cryingEmojis");
+
+    const fire = document.getElementById("fire");
+
+    const burst = document.getElementById("burst");
+
+    const mainCard = document.getElementById("mainCard");
+
+    const crashMessage = document.getElementById("crashMessage");
+
+    const body = document.body;
+
+    let noClickCount = 0;
+
+    let yesInterval;
+
+    let cryingInterval;
+
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.textContent = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.animationDelay = Math.random() * 2 + "s";
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3000);
+
+    }
+
+    function createFirecracker() {
+
+      const firecracker = document.createElement("div");
+
+      firecracker.className = "firecracker";
+
+      firecracker.style.left = Math.random() * 100 + "vw";
+
+      firecracker.style.top = Math.random() * 100 + "vh";
+
+      firecrackersContainer.appendChild(firecracker);
+
+      setTimeout(() => firecracker.remove(), 1000);
+
+    }
+
+    function createCryingEmoji() {
+
+      const emoji = document.createElement("div");
+
+      emoji.className = "crying-emoji";
+
+      emoji.textContent = "😭";
+
+      emoji.style.left = Math.random() * 100 + "vw";
+
+      emoji.style.top = Math.random() * 100 + "vh";
+
+      cryingEmojis.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 1000);
+
+    }
+
+    function vibrate() {
+
+      if (navigator.vibrate) {
+
+        navigator.vibrate(200);
+
+      }
+
+    }
+
+    function moveNoBtn() {
+
+      const cardRect = mainCard.getBoundingClientRect();
+
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = cardRect.width - btnRect.width - 40;
+
+      const maxY = cardRect.height - btnRect.height - 40;
+
+      const newX = Math.random() * maxX + 20;
+
+      const newY = Math.random() * maxY + 20;
+
+      noBtn.style.position = "absolute";
+
+      noBtn.style.left = newX + "px";
+
+      noBtn.style.top = newY + "px";
+
+    }
+
+    /* ---------- YES CLICK ---------- */
+
+    yesBtn.addEventListener("click", () => {
+
+      buttonContainer.style.display = "none";
+
+      hint.style.display = "none";
+
+      resultMessage.textContent = "I'm also excited, let's create some memories together ❤️";
+
+      result.style.display = "block";
+
+      // Initial burst
+
+      for (let i = 0; i < 15; i++) {
+
+        setTimeout(createFirecracker, i * 50);
+
+      }
+
+      for (let i = 0; i < 10; i++) {
+
+        setTimeout(createHeart, i * 100);
+
+      }
+
+      vibrate();
+
+      // Repeating bursts every 3 seconds
+
+      yesInterval = setInterval(() => {
+
+        for (let i = 0; i < 10; i++) {
+
+          setTimeout(createFirecracker, i * 50);
+
+        }
+
+        for (let i = 0; i < 8; i++) {
+
+          setTimeout(createHeart, i * 100);
+
+        }
+
+      }, 3000);
+
+    });
+
+    /* ---------- NO CLICK ---------- */
+
+    noBtn.addEventListener("click", () => {
+
+      noClickCount++;
+
+      hint.textContent = "Choose wisely";
+
+      const redness = Math.min(255, 158 + noClickCount * 20);
+
+      noBtn.style.background = `rgb(${redness}, ${158 - noClickCount * 10}, ${158 - noClickCount * 10})`;
+
+      moveNoBtn();
+
+      if (noClickCount >= 5) {
+
+        mainCard.style.display = "none";
+
+        body.classList.add("crashed");
+
+        crashMessage.style.display = "block";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>
